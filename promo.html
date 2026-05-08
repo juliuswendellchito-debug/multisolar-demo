@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summer Solar Sale — Up to 25% Off | Multi-Solar</title>
+  <meta name="description" content="Limited-time solar deals. Save up to 25% on Marstek, Growatt, Zendure and HYXi. Sale ends July 31!">
+  <meta property="og:title" content="Summer Solar Sale — Up to 25% Off | Multi-Solar">
+  <meta property="og:description" content="Limited time offer on home batteries, inverters and solar panels. Use code SUMMER25 for an extra 25% off.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1200&q=80">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* ── Promo Hero ── */
+    .promo-hero {
+      background: linear-gradient(-45deg, #060f22, #0a1628, #0d1f40, #0a1628);
+      background-size: 400% 400%;
+      animation: heroPulse 16s ease infinite;
+      padding: 90px 20px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    @keyframes heroPulse {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .promo-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(249,115,22,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 30%, rgba(251,191,36,0.07) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .promo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(249,115,22,0.18);
+      color: #fb923c;
+      border: 1px solid rgba(249,115,22,0.35);
+      padding: 7px 18px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+    .promo-title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .promo-title span { color: var(--orange); }
+    .promo-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 1;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .countdown-unit {
+      background: rgba(10,22,40,0.75);
+      border: 1px solid rgba(249,115,22,0.25);
+      border-radius: 14px;
+      padding: 18px 22px;
+      min-width: 84px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+    .countdown-number {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+      display: block;
+      letter-spacing: -0.02em;
+    }
+    .countdown-label {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.55);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 6px;
+      display: block;
+    }
+    .countdown-expired {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fb923c;
+      padding: 20px;
+      background: rgba(0,0,0,0.25);
+      border-radius: 14px;
+    }
+    .promo-code-banner {
+      margin-top: 6px;
+      color: rgba(255,255,255,0.82);
+      font-size: 0.95rem;
+      position: relative;
+      z-index: 1;
+    }
+    .promo-code-tag {
+      background: rgba(0,0,0,0.28);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 4px 14px;
+      border-radius: 8px;
+      letter-spacing: 0.09em;
+      font-weight: 700;
+      font-family: monospace;
+    }
+
+    /* ── Deal Filter ── */
+    .deal-filter-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    /* ── Deal Card ── */
+    .deal-card {
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      border: 1.5px solid var(--gray-200);
+      display: flex;
+      flex-direction: column;
+    }
+    .deal-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.13);
+      border-color: var(--orange);
+    }
+    .deal-image-wrap {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: var(--gray-50);
+    }
+    .deal-image-wrap img { width:100%; height:100%; object-fit:contain; transition: transform 0.35s ease; }
+    .deal-card:hover .deal-image-wrap img { transform: scale(1.04); }
+    .deal-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: #dc2626;
+      color: var(--white);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+    .deal-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .deal-brand {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+    .deal-title { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 12px; line-height: 1.3; }
+    .deal-price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+    .deal-price-new { font-size: 1.55rem; font-weight: 900; color: var(--orange); }
+    .deal-price-old { font-size: 0.9rem; color: var(--gray-600); text-decoration: line-through; }
+    .deal-savings {
+      display: inline-block;
+      background: rgba(220,38,38,0.1);
+      color: #dc2626;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    .deal-urgency {
+      color: #dc2626;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 1;
+    }
+
+    /* ── Why Buy Now ── */
+    .why-buy-section {
+      background: var(--navy);
+      padding: 80px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .why-buy-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(249,115,22,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .why-buy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .why-buy-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 32px 28px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .why-buy-card:hover {
+      background: rgba(249,115,22,0.08);
+      border-color: rgba(249,115,22,0.3);
+    }
+    .why-buy-icon {
+      font-size: 2.4rem;
+      margin-bottom: 18px;
+      display: block;
+    }
+    .why-buy-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .why-buy-desc { font-size: 0.9rem; color: rgba(255,255,255,0.62); line-height: 1.7; }
+
+    /* ── Bottom CTA ── */
+    .bottom-cta-section {
+      background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+      padding: 80px 20px;
+    }
+    .bottom-cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .cta-card {
+      background: var(--white);
+      border-radius: 20px;
+      border: 1.5px solid var(--gray-200);
+      padding: 36px 32px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .cta-card-icon { font-size: 2.8rem; margin-bottom: 16px; display: block; }
+    .cta-card-title { font-size: 1.2rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    .cta-card-sub { font-size: 0.9rem; color: var(--gray-600); margin-bottom: 24px; line-height: 1.6; }
+    .email-form-row { display: flex; gap: 8px; }
+    .email-form-row input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 2px solid var(--gray-200);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+    .email-form-row input:focus { border-color: var(--orange); }
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #25d366;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .wa-btn:hover { background: #20b858; transform: translateY(-2px); }
+
+    @media (max-width: 640px) {
+      .bottom-cta-grid { grid-template-columns: 1fr; }
+      .email-form-row { flex-direction: column; }
+      .countdown-unit { min-width: 68px; padding: 14px 16px; }
+      .countdown-number { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="navbar-placeholder"></div>
+
+  <!-- ── Hero with Countdown ── -->
+  <section class="promo-hero">
+    <div class="container">
+      <div class="promo-badge">&#128293; Limited Time Only</div>
+      <h1 class="promo-title">
+        Summer Solar Sale &mdash; <span>Up to 25% Off</span>
+      </h1>
+      <p class="promo-sub">
+        Limited time offer on home batteries, inverters and solar panels.<br>
+        Premium brands — Marstek, Growatt, Zendure &amp; HYXi — at the lowest prices of the year.
+      </p>
+
+      <div id="countdown-wrap" class="countdown">
+        <div class="countdown-unit">
+          <span class="countdown-number" id="days">00</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-number" id="hours">00</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-number" id="minutes">00</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-number" id="seconds">00</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+      <div id="countdown-expired" class="countdown-expired" style="display:none">SALE ENDED</div>
+
+      <p class="promo-code-banner">
+        Use code <span class="promo-code-tag">SUMMER25</span> at checkout for an extra 25% off
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Deal Cards ── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Flash Deals</span>
+        <h2 class="section-title">Today&apos;s Best Offers</h2>
+        <p class="section-subtitle">Hurry &mdash; limited stock at these prices. No rainchecks.</p>
+      </div>
+
+      <!-- Category filter -->
+      <div class="deal-filter-wrap">
+        <div class="filter-bar" style="margin-bottom:0">
+          <button class="filter-btn active" data-deal-filter="all">All</button>
+          <button class="filter-btn" data-deal-filter="batteries">Batteries</button>
+          <button class="filter-btn" data-deal-filter="inverters">Inverters</button>
+          <button class="filter-btn" data-deal-filter="panels">Panels</button>
+        </div>
+        <p id="deal-count" style="font-size:0.88rem;color:var(--gray-600);font-weight:600;margin:0;"></p>
+      </div>
+
+      <div class="products-grid" id="deal-grid">
+
+        <!-- Marstek B2500 — batteries -->
+        <div class="deal-card" data-deal-cat="batteries">
+          <div class="deal-image-wrap">
+            <img src="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?w=600&q=80" alt="Marstek B2500 2.56kWh home battery" loading="lazy">
+            <span class="deal-badge">-13% OFF</span>
+          </div>
+          <div class="deal-body">
+            <div class="deal-brand">Marstek</div>
+            <h3 class="deal-title">Marstek B2500 Home Battery 2.56kWh</h3>
+            <div class="deal-price-row">
+              <span class="deal-price-new">&euro;1,299</span>
+              <span class="deal-price-old">&euro;1,499</span>
+            </div>
+            <span class="deal-savings">Save &euro;200</span>
+            <div class="deal-urgency">&#9889; Only 8 left in stock</div>
+            <button class="btn btn-primary btn-full promo-add-btn"
+              data-id="marstek-b2500"
+              data-name="Marstek B2500 Home Battery 2.56kWh"
+              data-price="1299"
+              data-image="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?w=600&q=80"
+              data-brand="Marstek">
+              &#128722; Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Marstek B1000 — batteries -->
+        <div class="deal-card" data-deal-cat="batteries">
+          <div class="deal-image-wrap">
+            <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600&q=80" alt="Marstek B1000 1kWh compact home battery" loading="lazy">
+            <span class="deal-badge">-15% OFF</span>
+          </div>
+          <div class="deal-body">
+            <div class="deal-brand">Marstek</div>
+            <h3 class="deal-title">Marstek B1000 Compact Battery 1kWh</h3>
+            <div class="deal-price-row">
+              <span class="deal-price-new">&euro;594</span>
+              <span class="deal-price-old">&euro;699</span>
+            </div>
+            <span class="deal-savings">Save &euro;105</span>
+            <div class="deal-urgency">&#9889; Only 14 left in stock</div>
+            <button class="btn btn-primary btn-full promo-add-btn"
+              data-id="marstek-b1000-promo"
+              data-name="Marstek B1000 Compact Battery 1kWh"
+              data-price="594"
+              data-image="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600&q=80"
+              data-brand="Marstek">
+              &#128722; Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Growatt SPF 5000TL — inverters -->
+        <div class="deal-card" data-deal-cat="inverters">
+          <div class="deal-image-wrap">
+            <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=600&q=80" alt="Growatt SPF 5000TL 5kW hybrid inverter" loading="lazy">
+            <span class="deal-badge">-14% OFF</span>
+          </div>
+          <div class="deal-body">
+            <div class="deal-brand">Growatt</div>
+            <h3 class="deal-title">Growatt SPF 5000TL Hybrid Inverter 5kW</h3>
+            <div class="deal-price-row">
+              <span class="deal-price-new">&euro;1,199</span>
+              <span class="deal-price-old">&euro;1,399</span>
+            </div>
+            <span class="deal-savings">Save &euro;200</span>
+            <div class="deal-urgency">&#9889; Only 5 left in stock</div>
+            <button class="btn btn-primary btn-full promo-add-btn"
+              data-id="growatt-spf5000tl"
+              data-name="Growatt SPF 5000TL Hybrid Inverter 5kW"
+              data-price="1199"
+              data-image="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=600&q=80"
+              data-brand="Growatt">
+              &#128722; Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Growatt SPF 3000TL — inverters -->
+        <div class="deal-card" data-deal-cat="inverters">
+          <div class="deal-image-wrap">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Growatt SPF 3000TL 3kW hybrid inverter" loading="lazy">
+            <span class="deal-badge">-10% OFF</span>
+          </div>
+          <div class="deal-body">
+            <div class="deal-brand">Growatt</div>
+            <h3 class="deal-title">Growatt SPF 3000TL Hybrid Inverter 3kW</h3>
+            <div class="deal-price-row">
+              <span class="deal-price-new">&euro;809</span>
+              <span class="deal-price-old">&euro;899</span>
+            </div>
+            <span class="deal-savings">Save &euro;90</span>
+            <div class="deal-urgency">&#9889; Only 9 left in stock</div>
+            <button class="btn btn-primary btn-full promo-add-btn"
+              data-id="growatt-spf3000tl-promo"
+              data-name="Growatt SPF 3000TL Hybrid Inverter 3kW"
+              data-price="809"
+              data-image="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"
+              data-brand="Growatt">
+              &#128722; Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Zendure SolarFlow — batteries -->
+        <div class="deal-card" data-deal-cat="batteries">
+          <div class="deal-image-wrap">
+            <img src="https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?w=600&q=80" alt="Zendure SolarFlow 1kWh portable solar battery" loading="lazy">
+            <span class="deal-badge">-20% OFF</span>
+          </div>
+          <div class="deal-body">
+            <div class="deal-brand">Zendure</div>
+            <h3 class="deal-title">Zendure SolarFlow Portable Battery 1kWh</h3>
+            <div class="deal-price-row">
+              <span class="deal-price-new">&euro;639</span>
+              <span class="deal-price-old">&euro;799</span>
+            </div>
+            <span class="deal-savings">Save &euro;160</span>
+            <div class="deal-urgency">&#9889; Only 12 left in stock</div>
+            <button class="btn btn-primary btn-full promo-add-btn"
+              data-id="zendure-solarflow-promo"
+              data-name="Zendure SolarFlow Portable Battery 1kWh"
+              data-price="639"
+              data-image="https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?w=600&q=80"
+              data-brand="Zendure">
+              &#128722; Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- HYXi 4-pack — panels -->
+        <div class="deal-card" data-deal-cat="panels">
+          <div class="deal-image-wrap">
+            <img src="/images/solarimo-solar-4824604.jpg" alt="HYXi 410W solar panel 4-pack bundle" loading="lazy">
+            <span class="deal-badge">-25% OFF</span>
+          </div>
+          <div class="deal-body">
+            <div class="deal-brand">HYXi</div>
+            <h3 class="deal-title">HYXi Solar Panel 410W — 4-Panel Bundle</h3>
+            <div class="deal-price-row">
+              <span class="deal-price-new">&euro;749</span>
+              <span class="deal-price-old">&euro;996</span>
+            </div>
+            <span class="deal-savings">Save &euro;247</span>
+            <div class="deal-urgency">&#9889; Only 3 bundles left</div>
+            <button class="btn btn-primary btn-full promo-add-btn"
+              data-id="hyxi-410w-4pack"
+              data-name="HYXi Solar Panel 410W — 4-Panel Bundle"
+              data-price="749"
+              data-image="/images/solarimo-solar-4824604.jpg"
+              data-brand="HYXi">
+              &#128722; Add to Cart
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Trust Badges ── -->
+  <section class="trust-section">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <span class="trust-icon">&#128666;</span>
+        <div class="trust-label">Free Shipping</div>
+        <div class="trust-sub">Netherlands &amp; Belgium</div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">&#128737;</span>
+        <div class="trust-label">5-Year Warranty</div>
+        <div class="trust-sub">Full manufacturer cover</div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">&#8617;</span>
+        <div class="trust-label">30-Day Returns</div>
+        <div class="trust-sub">Hassle-free policy</div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">&#11088;</span>
+        <div class="trust-label">4.9 / 5 Rating</div>
+        <div class="trust-sub">2,400+ happy customers</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Why Buy Now ── -->
+  <section class="why-buy-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" style="color:#fb923c;">Don't Wait</span>
+        <h2 class="section-title" style="color:#fff;">Why Buy Now?</h2>
+        <p class="section-subtitle" style="color:rgba(255,255,255,0.6);">
+          Three real reasons this summer is the right time to go solar.
+        </p>
+      </div>
+      <div class="why-buy-grid">
+
+        <div class="why-buy-card">
+          <span class="why-buy-icon">&#128200;</span>
+          <h3 class="why-buy-title">Prices Going Up in Q3</h3>
+          <p class="why-buy-desc">
+            Solar equipment costs are rising due to increased demand and tightening supply chains.
+            This summer sale locks in the lowest prices we've offered this year. After July 31,
+            our standard pricing returns — no exceptions.
+          </p>
+        </div>
+
+        <div class="why-buy-card">
+          <span class="why-buy-icon">&#9889;</span>
+          <h3 class="why-buy-title">Limited Stock Available</h3>
+          <p class="why-buy-desc">
+            These sale units are drawn from our final summer shipment. Once each SKU sells out,
+            the next delivery doesn't arrive until Q4. Several products are already below 10 units —
+            the counter on each card is live.
+          </p>
+        </div>
+
+        <div class="why-buy-card">
+          <span class="why-buy-icon">&#128197;</span>
+          <h3 class="why-buy-title">Installation Slots Filling Fast</h3>
+          <p class="why-buy-desc">
+            Our certified installer network across the Netherlands and Belgium is booking up through
+            September. Ordering now reserves your place in the queue and ensures you're generating
+            solar energy before winter sets in.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Bottom CTA: Email + WhatsApp ── -->
+  <section class="bottom-cta-section">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:40px;">
+        <span class="section-tag">Stay Connected</span>
+        <h2 class="section-title">Get the Best Deals First</h2>
+      </div>
+      <div class="bottom-cta-grid">
+
+        <!-- Email signup -->
+        <div class="cta-card">
+          <span class="cta-card-icon">&#128140;</span>
+          <h3 class="cta-card-title">Get Notified of Future Deals</h3>
+          <p class="cta-card-sub">
+            Join 4,200+ subscribers who receive exclusive discount codes and early-access sale alerts.
+          </p>
+          <form id="promo-email-form">
+            <div class="email-form-row">
+              <input type="email" placeholder="your@email.com" required>
+              <button type="submit" class="btn btn-primary">Notify Me</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- WhatsApp CTA -->
+        <div class="cta-card">
+          <span class="cta-card-icon" style="color:#25d366;">&#128172;</span>
+          <h3 class="cta-card-title">Chat with Our Solar Experts</h3>
+          <p class="cta-card-sub">
+            Not sure which product is right for your home? Our team answers questions via WhatsApp —
+            typically within 30 minutes on weekdays.
+          </p>
+          <a href="https://wa.me/31201234567" target="_blank" rel="noopener noreferrer" class="wa-btn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Chat on WhatsApp
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/cart.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/promo.js"></script>
+  <script type="module" src="js/animations.js"></script>
+  <script src="js/chatbot-config.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

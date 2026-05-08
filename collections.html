@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Solar Products | Multi-Solar</title>
+  <meta name="description" content="Shop all solar batteries, inverters and panels from Marstek, Growatt, Zendure and HYXi. Free shipping NL &amp; BE.">
+  <meta property="og:title" content="All Solar Products | Multi-Solar">
+  <meta property="og:description" content="Shop home batteries, inverters and solar panels from Marstek, Growatt, Zendure and HYXi. Free shipping in NL &amp; BE.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1200&q=80">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .controls-selects {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ctrl-select {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 2px solid var(--gray-200);
+      background: var(--white);
+      color: var(--navy);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.2s ease;
+    }
+    .ctrl-select:focus { border-color: var(--orange); }
+  </style>
+</head>
+<body>
+
+  <div id="navbar-placeholder"></div>
+
+  <!-- Collections Header -->
+  <div class="collections-header">
+    <div class="container">
+      <h1 class="collections-header-title">All Solar Products</h1>
+      <p class="collections-header-sub">Shop Marstek, Growatt, Zendure and HYXi &mdash; premium solar batteries, inverters and panels with free shipping across NL &amp; BE.</p>
+    </div>
+  </div>
+
+  <!-- Filter + Grid -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Category Filter Buttons -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="batteries">Home Batteries</button>
+        <button class="filter-btn" data-filter="inverters">Inverters</button>
+        <button class="filter-btn" data-filter="panels">Solar Panels</button>
+        <button class="filter-btn" data-filter="balcony">Balcony Power</button>
+      </div>
+
+      <!-- Controls: count + brand + sort -->
+      <div class="controls-row">
+        <p class="filter-count" id="filter-count" style="margin:0;"></p>
+        <div class="controls-selects">
+          <select id="brand-select" class="ctrl-select">
+            <option value="all">All Brands</option>
+            <option value="Marstek">Marstek</option>
+            <option value="Growatt">Growatt</option>
+            <option value="Zendure">Zendure</option>
+            <option value="HYXi">HYXi</option>
+          </select>
+          <select id="sort-select" class="ctrl-select">
+            <option value="featured">Sort by: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="newest">Newest</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products-grid" id="products-grid">
+
+        <!-- ── Marstek ── -->
+
+        <div class="product-card" data-brand="Marstek" data-category="batteries" data-price="1299" data-badge="bestseller">
+          <div class="card-image-wrap">
+            <img src="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?w=600&q=80" alt="Marstek B2500 2.56kWh home battery" loading="lazy">
+            <span class="card-badge">Bestseller</span>
+          </div>
+          <div class="card-body">
+            <div class="card-brand">Marstek</div>
+            <h3 class="card-title">Marstek B2500 Home Battery 2.56kWh</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(127 reviews)</span></div>
+            <div class="card-price-row">
+              <span class="card-price">&euro;1,299</span>
+              <span class="card-price-old">&euro;1,499</span>
+            </div>
+            <div class="card-actions">
+              <a href="product.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm" onclick="Cart.add({id:'marstek-b2500',name:'Marstek B2500 Home Battery 2.56kWh',price:1299,qty:1,image:'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?w=600&q=80',brand:'Marstek'})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-brand="Marstek" data-category="batteries" data-price="699">
+          <div class="card-image-wrap">
+            <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600&q=80" alt="Marstek B1000 1kWh compact home battery" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-brand">Marstek</div>
+            <h3 class="card-title">Marstek B1000 Compact Battery 1kWh</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(89 reviews)</span></div>
+            <div class="card-price-row">
+              <span class="card-price">&euro;699</span>
+            </div>
+            <div class="card-actions">
+              <a href="product.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm" onclick="Cart.add({id:'marstek-b1000',name:'Marstek B1000 Compact Battery 1kWh',price:699,qty:1,image:'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600&q=80',brand:'Marstek'})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-brand="Marstek" data-category="balcony" data-price="499" data-badge="new">
+          <div class="card-image-wrap">
+            <img src="https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?w=600&q=80" alt="Marstek E500 Pro balcony power station" loading="lazy">
+            <span class="card-badge card-badge-new">New</span>
+          </div>
+          <div class="card-body">
+            <div class="card-brand">Marstek</div>
+            <h3 class="card-title">Marstek E500 Pro Balcony Power Station</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(34 reviews)</span></div>
+            <div class="card-price-row">
+              <span class="card-price">&euro;499</span>
+            </div>
+            <div class="card-actions">
+              <a href="product.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm" onclick="Cart.add({id:'marstek-e500pro',name:'Marstek E500 Pro Balcony Power Station',price:499,qty:1,image:'https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?w=600&q=80',brand:'Marstek'})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Growatt ── -->
+
+        <div class="product-card" data-brand="Growatt" data-category="inverters" data-price="899">
+          <div class="card-image-wrap">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Growatt SPF 3000TL 3kW hybrid solar inverter" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-brand">Growatt</div>
+            <h3 class="card-title">Growatt SPF 3000TL Hybrid Inverter 3kW</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(84 reviews)</span></div>
+            <div class="card-price-row">
+              <span class="card-price">&euro;899</span>
+            </div>
+            <div class="card-actions">
+              <a href="product.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm" onclick="Cart.add({id:'growatt-spf3000tl',name:'Growatt SPF 3000TL Hybrid Inverter 3kW',price:899,qty:1,image:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',brand:'Growatt'})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-brand="Growatt" data-category="inverters" data-price="1199" data-badge="sale">
+          <div class="card-image-wrap">
+            <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=600&q=80" alt="Growatt SPF 5000TL 5kW hybrid inverter" loading="lazy">
+            <span class="card-badge card-badge-sale">Sale</span>
+          </div>
+          <div class="card-body">
+            <div class="card-brand">Growatt</div>
+            <h3 class="card-title">Growatt SPF 5000TL Hybrid Inverter 5kW</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(61 reviews)</span></div>
+            <div class="card-price-row">
+              <span class="card-price">&euro;1,199</span>
+              <span class="card-price-old">&euro;1,399</span>
+            </div>
+            <div class="card-actions">
+              <a href="product.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm" onclick="Cart.add({id:'growatt-spf5000tl',name:'Growatt SPF 5000TL Hybrid Inverter 5kW',price:1199,qty:1,image:'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=600&q=80',brand:'Growatt'})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-brand="Growatt" data-category="inverters" data-price="649">
+          <div class="card-image-wrap">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Growatt MIN 3000TG 3kW grid-tie inverter" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-brand">Growatt</div>
+            <h3 class="card-title">Growatt MIN 3000TG Grid-Tie Inverter 3kW</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(45 reviews)</span></div>
+            <div class="card-price-row">
+              <span class="card-price">&euro;649</span>
+            </div>
+            <div class="card-actions">
+              <a href="product.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm" onclick="Cart.add({id:'growatt-min3000tg',name:'Growatt MIN 3000TG Grid-Tie Inverter 3kW',price:649,qty:1,image:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',brand:'Growatt'})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Zendure ── -->
+
+        <div class="product-card" data-brand="Zendure" data-category="balcony" data-price="799" data-badge="new">
+          <div class="card-image-wrap">
+            <img src="https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?w=600&q=80" alt="Zendure SolarFlow 1kWh portable solar battery" loading="lazy">
+            <span class="card-badge card-badge-new">New</span>
+          </div>
+          <div class="card-body">
+            <div class="card-brand">Zendure</div>
+            <h3 class="card-title">Zendure SolarFlow Portable Battery 1kWh</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(62 reviews)</span></div>
+            <div class="card-price-row">
+              <span class="card-price">&euro;799</span>
+            </div>
+            <div class="card-actions">
+              <a href="product.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm" onclick="Cart.add({id:'zendure-solarflow',name:'Zendure SolarFlow Portable Battery 1kWh',price:799,qty:1,image:'https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?w=600&q=80',brand:'Zendure'})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-brand="Zendure" data-category="batteries" data-price="549">
+          <div class="card-image-wrap">
+            <img src="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?w=600&q=80" alt="Zendure SatoPack 1000 expansion battery" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-brand">Zendure</div>
+            <h3 class="card-title">Zendure SatoPack 1000 Expansion Battery</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(41 reviews)</span></div>
+            <div class="card-price-row">
+              <span class="card-price">&euro;549</span>
+            </div>
+            <div class="card-actions">
+              <a href="product.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm" onclick="Cart.add({id:'zendure-satopack1000',name:'Zendure SatoPack 1000 Expansion Battery',price:549,qty:1,image:'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?w=600&q=80',brand:'Zendure'})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-brand="Zendure" data-category="balcony" data-price="449">
+          <div class="card-image-wrap">
+            <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=600&q=80" alt="Zendure SolarFlow 800 smart balcony kit" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-brand">Zendure</div>
+            <h3 class="card-title">Zendure SolarFlow 800 Smart Balcony Kit</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(28 reviews)</span></div>
+            <div class="card-price-row">
+              <span class="card-price">&euro;449</span>
+            </div>
+            <div class="card-actions">
+              <a href="product.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm" onclick="Cart.add({id:'zendure-sf800',name:'Zendure SolarFlow 800 Smart Balcony Kit',price:449,qty:1,image:'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=600&q=80',brand:'Zendure'})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── HYXi ── -->
+
+        <div class="product-card" data-brand="HYXi" data-category="panels" data-price="249">
+          <div class="card-image-wrap">
+            <img src="/images/solarimo-solar-4824604.jpg" alt="HYXi 410W monocrystalline solar panel" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-brand">HYXi</div>
+            <h3 class="card-title">HYXi Solar Panel 410W Monocrystalline</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(213 reviews)</span></div>
+            <div class="card-price-row">
+              <span class="card-price">&euro;249</span>
+            </div>
+            <div class="card-actions">
+              <a href="product.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm" onclick="Cart.add({id:'hyxi-410w',name:'HYXi Solar Panel 410W Monocrystalline',price:249,qty:1,image:'/images/solarimo-solar-4824604.jpg',brand:'HYXi'})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-brand="HYXi" data-category="panels" data-price="199">
+          <div class="card-image-wrap">
+            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600&q=80" alt="HYXi 370W half-cut cell solar panel" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-brand">HYXi</div>
+            <h3 class="card-title">HYXi Solar Panel 370W Half-Cut Cells</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(156 reviews)</span></div>
+            <div class="card-price-row">
+              <span class="card-price">&euro;199</span>
+            </div>
+            <div class="card-actions">
+              <a href="product.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm" onclick="Cart.add({id:'hyxi-370w',name:'HYXi Solar Panel 370W Half-Cut Cells',price:199,qty:1,image:'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600&q=80',brand:'HYXi'})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-brand="HYXi" data-category="panels" data-price="349" data-badge="new">
+          <div class="card-image-wrap">
+            <img src="/images/stux-solar-field-3381073.jpg" alt="HYXi 550W bifacial solar panel Pro" loading="lazy">
+            <span class="card-badge card-badge-new">New</span>
+          </div>
+          <div class="card-body">
+            <div class="card-brand">HYXi</div>
+            <h3 class="card-title">HYXi Solar Panel 550W Bifacial Pro</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(73 reviews)</span></div>
+            <div class="card-price-row">
+              <span class="card-price">&euro;349</span>
+            </div>
+            <div class="card-actions">
+              <a href="product.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm" onclick="Cart.add({id:'hyxi-550w',name:'HYXi Solar Panel 550W Bifacial Pro',price:349,qty:1,image:'/images/stux-solar-field-3381073.jpg',brand:'HYXi'})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Empty state -->
+      <div id="no-results" style="display:none;text-align:center;padding:64px 20px;color:var(--gray-600);">
+        <div style="font-size:3rem;margin-bottom:16px;">&#128269;</div>
+        <h3 style="color:var(--navy);font-size:1.3rem;margin-bottom:8px;">No products found</h3>
+        <p>Try adjusting your filters or browse all products.</p>
+        <button onclick="resetFilters()" class="btn btn-primary" style="margin-top:20px;">View All Products</button>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/cart.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/collections.js"></script>
+  <script type="module" src="js/animations.js"></script>
+  <script src="js/chatbot-config.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

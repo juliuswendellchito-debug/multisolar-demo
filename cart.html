@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart | Multi-Solar</title>
+  <meta name="description" content="Review your solar products and proceed to checkout. Free shipping on orders over €500.">
+  <meta property="og:title" content="Shopping Cart | Multi-Solar">
+  <meta property="og:description" content="Review your order and check out securely. Free shipping on orders over €500 in NL &amp; BE.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1200&q=80">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* ── Cart Page Premium Styles ── */
+    .cart-page {
+      padding: 32px 20px 100px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .cart-page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .cart-page-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+    }
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* ── Cart Item Card ── */
+    .cart-item {
+      background: var(--white);
+      border-radius: 16px;
+      border: 1.5px solid var(--gray-200);
+      padding: 20px;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .cart-item:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.08); border-color: #e0e0e0; }
+    .cart-item-image {
+      width: 108px;
+      height: 88px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      flex-shrink: 0;
+    }
+    .cart-item-image img { width:100%; height:100%; object-fit:contain; }
+    .cart-item-details { flex: 1; min-width: 0; }
+    .cart-item-brand {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+    .cart-item-name {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1rem;
+      line-height: 1.3;
+      margin-bottom: 5px;
+    }
+    .cart-item-specs {
+      font-size: 0.78rem;
+      color: var(--gray-600);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .cart-item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .cart-qty-selector {
+      display: flex;
+      align-items: center;
+      border: 2px solid var(--gray-200);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .cart-qty-btn {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: var(--gray-50);
+      border: none;
+      font-family: inherit;
+    }
+    .cart-qty-btn:hover { background: var(--orange); color: var(--white); }
+    .cart-qty-input {
+      width: 50px;
+      height: 36px;
+      text-align: center;
+      border: none;
+      border-left: 2px solid var(--gray-200);
+      border-right: 2px solid var(--gray-200);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      outline: none;
+      font-family: inherit;
+    }
+    .cart-item-subtotal {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--orange);
+    }
+    .cart-item-remove {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      color: var(--gray-600);
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+      margin-left: 4px;
+    }
+    .cart-item-remove:hover { background: rgba(220,38,38,0.1); color: #dc2626; }
+    .cart-item-unit-price { font-size: 0.8rem; color: var(--gray-600); }
+
+    /* Fade out animation */
+    .cart-item-removing {
+      animation: cartFadeOut 0.32s ease forwards;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    @keyframes cartFadeOut {
+      0%   { opacity: 1; transform: translateX(0); max-height: 200px; margin-bottom: 14px; padding: 20px; }
+      60%  { opacity: 0; transform: translateX(28px); }
+      100% { opacity: 0; max-height: 0; margin-bottom: 0; padding: 0 20px; }
+    }
+
+    /* ── Order Summary ── */
+    .cart-summary {
+      position: sticky;
+      top: 90px;
+      background: var(--white);
+      border-radius: 20px;
+      border: 1.5px solid var(--gray-200);
+      padding: 28px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.09);
+    }
+    .cart-summary-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--gray-100);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 11px;
+      font-size: 0.93rem;
+    }
+    .summary-line-label { color: var(--gray-600); }
+    .summary-line-value { font-weight: 600; color: var(--navy); }
+    .summary-line-value.free { color: #059669; font-weight: 700; }
+    .summary-divider { border: none; border-top: 2px solid var(--gray-100); margin: 18px 0; }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+    .summary-total-label { font-size: 1rem; font-weight: 800; color: var(--navy); }
+    .summary-total-value { font-size: 1.55rem; font-weight: 900; color: var(--orange); }
+
+    /* Coupon */
+    .promo-input-row { display: flex; gap: 8px; margin-bottom: 14px; }
+    .promo-code-input {
+      flex: 1;
+      padding: 11px 14px;
+      border: 2px solid var(--gray-200);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: monospace;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .promo-code-input:focus { border-color: var(--orange); }
+    .promo-applied {
+      background: rgba(5,150,105,0.1);
+      color: #059669;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .promo-applied.visible { display: block; }
+
+    /* Checkout trust badges */
+    .checkout-trust {
+      border-top: 1.5px solid var(--gray-100);
+      padding-top: 16px;
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .checkout-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gray-600);
+    }
+    .checkout-trust-item span { font-size: 1rem; }
+
+    /* Payment icons */
+    .payment-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .payment-badge {
+      background: var(--gray-100);
+      border: 1.5px solid var(--gray-200);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gray-600);
+    }
+
+    /* Empty state */
+    .empty-cart {
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .empty-cart-icon { font-size: 4.5rem; margin-bottom: 20px; opacity: 0.3; display: block; }
+    .empty-cart-title { font-size: 1.55rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    .empty-cart-sub { color: var(--gray-600); margin-bottom: 28px; font-size: 1rem; }
+
+    /* Upsell */
+    .upsell-section {
+      margin-top: 64px;
+      padding-top: 48px;
+      border-top: 2px solid var(--gray-100);
+    }
+    .upsell-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .upsell-heading h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    /* Cart items header */
+    .cart-items-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .cart-items-count { font-size: 0.9rem; color: var(--gray-600); font-weight: 600; }
+    .cart-clear-btn {
+      font-size: 0.82rem;
+      color: var(--gray-600);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      font-family: inherit;
+      transition: color 0.15s;
+    }
+    .cart-clear-btn:hover { color: #dc2626; }
+
+    @media (max-width: 960px) {
+      .cart-layout { grid-template-columns: 1fr; }
+      .cart-summary { position: static; }
+    }
+    @media (max-width: 600px) {
+      .cart-item { flex-wrap: wrap; }
+      .cart-item-image { width: 80px; height: 68px; }
+    }
+    @keyframes shake {
+      0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)}
+    }
+  </style>
+</head>
+<body>
+
+  <div id="navbar-placeholder"></div>
+
+  <main class="cart-page">
+
+    <div class="cart-page-header">
+      <h1 class="cart-page-title">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:#f97316">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+        </svg>
+        Shopping Cart
+      </h1>
+      <a href="collections.html" style="font-size:0.88rem;color:var(--orange);font-weight:600;text-decoration:none;">
+        &larr; Continue Shopping
+      </a>
+    </div>
+
+    <!-- Empty State -->
+    <div id="cart-empty" class="empty-cart" style="display:none">
+      <span class="empty-cart-icon">&#128722;</span>
+      <h2 class="empty-cart-title">Your cart is empty</h2>
+      <p class="empty-cart-sub">Looks like you haven't added any solar products yet.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="collections.html" class="btn btn-primary btn-lg">Continue Shopping</a>
+        <a href="promo.html" class="btn btn-outline btn-lg">&#128293; View Deals</a>
+      </div>
+    </div>
+
+    <!-- Cart Layout -->
+    <div id="cart-layout" class="cart-layout" style="display:none">
+
+      <!-- Left: Items -->
+      <div class="cart-items-section">
+        <div class="cart-items-header">
+          <span class="cart-items-count" id="cart-items-count"></span>
+          <button class="cart-clear-btn" id="cart-clear-btn">Remove all</button>
+        </div>
+        <div id="cart-items-container"></div>
+      </div>
+
+      <!-- Right: Order Summary -->
+      <div id="cart-summary-section">
+        <div class="cart-summary">
+
+          <h2 class="cart-summary-title">
+            Order Summary
+            <span style="font-weight:400;font-size:0.8rem;color:#6b7280">(<span id="summary-item-count">0</span> items)</span>
+          </h2>
+
+          <div class="summary-line">
+            <span class="summary-line-label">Subtotal</span>
+            <span class="summary-line-value" id="summary-subtotal">&euro;0,00</span>
+          </div>
+          <div class="summary-line" id="summary-discount-row" style="display:none">
+            <span class="summary-line-label">Promo discount</span>
+            <span class="summary-line-value" style="color:#059669" id="summary-discount"></span>
+          </div>
+          <div class="summary-line">
+            <span class="summary-line-label">VAT (21%)</span>
+            <span class="summary-line-value" id="summary-vat">&euro;0,00</span>
+          </div>
+          <div class="summary-line">
+            <span class="summary-line-label">Shipping</span>
+            <span class="summary-line-value" id="summary-shipping">&euro;9,95</span>
+          </div>
+          <p style="font-size:0.75rem;color:#6b7280;margin:-4px 0 16px;display:flex;align-items:center;gap:5px;">
+            &#128666; Free shipping on orders over &euro;500
+          </p>
+
+          <hr class="summary-divider">
+
+          <div class="summary-total">
+            <span class="summary-total-label">Total incl. VAT</span>
+            <span class="summary-total-value" id="summary-total">&euro;0,00</span>
+          </div>
+
+          <!-- Coupon Code -->
+          <div class="promo-input-row">
+            <input class="promo-code-input" id="promo-code-input" type="text"
+              placeholder="COUPON CODE" maxlength="12" autocomplete="off">
+            <button class="btn btn-secondary btn-sm" id="promo-apply-btn">Apply</button>
+          </div>
+          <div class="promo-applied" id="promo-applied-msg">
+            &#10003; SUMMER25 applied &mdash; 25% off!
+          </div>
+
+          <button class="btn btn-primary btn-full btn-lg" id="checkout-btn"
+            style="margin-bottom:20px;border-radius:12px;font-size:1rem;">
+            Proceed to Checkout &rarr;
+          </button>
+
+          <!-- Trust Badges -->
+          <div class="checkout-trust">
+            <div class="checkout-trust-item">
+              <span>&#128274;</span> Secure Checkout
+            </div>
+            <div class="checkout-trust-item">
+              <span>&#128666;</span> Free Shipping above &euro;500
+            </div>
+            <div class="checkout-trust-item">
+              <span>&#8617;</span> 30-Day Returns
+            </div>
+          </div>
+
+          <div class="payment-badges">
+            <span class="payment-badge">iDEAL</span>
+            <span class="payment-badge">Visa</span>
+            <span class="payment-badge">Mastercard</span>
+            <span class="payment-badge">PayPal</span>
+            <span class="payment-badge">Bancontact</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- You May Also Like (shown when cart has items) -->
+    <div class="upsell-section" id="upsell-section" style="display:none">
+      <div class="upsell-heading">
+        <span style="font-size:1.4rem;">&#9889;</span>
+        <h2>You May Also Like</h2>
+      </div>
+      <div class="products-grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));">
+
+        <div class="product-card">
+          <div class="card-image-wrap">
+            <img src="https://placehold.co/600x400/ffffff/1a1a2e?text=Marstek+B1000" alt="Marstek B1000 Compact Battery 1kWh" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-brand">Marstek</div>
+            <h3 class="card-title">Marstek B1000 Compact Battery 1kWh</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(89 reviews)</span></div>
+            <div class="card-price-row"><span class="card-price">&euro;699</span></div>
+            <div class="card-actions">
+              <a href="product.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm"
+                onclick="Cart.add({id:'marstek-b1000',name:'Marstek B1000 Compact Battery 1kWh',price:699,qty:1,image:'https://placehold.co/600x400/ffffff/1a1a2e?text=Marstek+B1000',brand:'Marstek'})">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="card-image-wrap">
+            <img src="https://placehold.co/600x400/ffffff/1a1a2e?text=Growatt+SPF+3000TL" alt="Growatt SPF 3000TL Hybrid Inverter 3kW" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-brand">Growatt</div>
+            <h3 class="card-title">Growatt SPF 3000TL Hybrid Inverter 3kW</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(84 reviews)</span></div>
+            <div class="card-price-row"><span class="card-price">&euro;899</span></div>
+            <div class="card-actions">
+              <a href="product.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm"
+                onclick="Cart.add({id:'growatt-spf3000tl',name:'Growatt SPF 3000TL Hybrid Inverter 3kW',price:899,qty:1,image:'https://placehold.co/600x400/ffffff/1a1a2e?text=Growatt+SPF+3000TL',brand:'Growatt'})">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="card-image-wrap">
+            <img src="https://placehold.co/600x400/ffffff/1a1a2e?text=HYXi+410W+Panel" alt="HYXi Solar Panel 410W Monocrystalline" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-brand">HYXi</div>
+            <h3 class="card-title">HYXi Solar Panel 410W Monocrystalline</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(213 reviews)</span></div>
+            <div class="card-price-row"><span class="card-price">&euro;249</span></div>
+            <div class="card-actions">
+              <a href="product.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm"
+                onclick="Cart.add({id:'hyxi-410w',name:'HYXi Solar Panel 410W Monocrystalline',price:249,qty:1,image:'https://placehold.co/600x400/ffffff/1a1a2e?text=HYXi+410W+Panel',brand:'HYXi'})">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/cart.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/cartpage.js"></script>
+  <script type="module" src="js/animations.js"></script>
+  <script src="js/chatbot-config.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

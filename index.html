@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Solar — Home Batteries, Solar Panels &amp; Inverters</title>
+  <meta name="description" content="Buy home batteries, solar panels and inverters from Marstek, Growatt, Zendure and HYXi. Free shipping in the Netherlands and Belgium. Authorized reseller.">
+  <meta property="og:title" content="Multi-Solar — Your Solar Energy Specialist">
+  <meta property="og:description" content="Home batteries, solar panels and inverters from Marstek, Growatt, Zendure and HYXi. In stock and ready to ship.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1200&q=80">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* ── Video Hero ── */
+    .hero {
+      background: transparent !important;
+      position: relative;
+      overflow: hidden;
+      min-height: calc(100vh - 70px);
+    }
+    .hero::before { display: none; }
+    .hero-video-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-video-bg video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-video-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(8,15,30,0.90) 0%,
+        rgba(10,22,40,0.82) 50%,
+        rgba(6,12,26,0.88) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+    @media (max-width: 640px) {
+      .hero-video-bg video { display: none; }
+      .hero-video-bg { background: linear-gradient(135deg, #0a1628 0%, #1e3a5f 100%); }
+    }
+
+    /* ── Stats Counter Section ── */
+    .stats-section {
+      background: #0a1628;
+      border-top: 1px solid rgba(249,115,22,0.2);
+      border-bottom: 1px solid rgba(249,115,22,0.2);
+      padding: 56px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 20px 24px;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: #f97316;
+      line-height: 1;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .stat-lbl {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    @media (max-width: 640px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item { border-bottom: 1px solid rgba(255,255,255,0.07); }
+      .stat-item:nth-child(3), .stat-item:nth-child(4) { border-bottom: none; }
+      .stat-num { font-size: 2.2rem; }
+    }
+
+    /* ── Product Categories (Bluesun-style) ── */
+    .categories-section {
+      padding: 80px 0;
+      background: #f9fafb;
+    }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+    .category-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 320px;
+      display: block;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .category-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      filter: brightness(1.1);
+    }
+    .category-card:hover img { transform: scale(1.08); }
+    .category-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6,12,26,0.75) 25%, rgba(6,12,26,0.20) 65%, rgba(255,255,255,0.08) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px 20px;
+      transition: background 0.4s ease;
+    }
+    .category-card:hover .category-overlay {
+      background: linear-gradient(to top, rgba(6,12,26,0.96) 40%, rgba(6,12,26,0.55) 80%, rgba(6,12,26,0.2) 100%);
+    }
+    .category-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #f97316;
+      margin-bottom: 6px;
+    }
+    .category-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .category-sub {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 12px;
+    }
+    .category-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #f97316;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .category-card:hover .category-cta {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (max-width: 960px) {
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .categories-grid { grid-template-columns: 1fr; }
+      .category-card { height: 240px; }
+    }
+
+    /* ── Partner CTA Section ── */
+    .partner-cta {
+      position: relative;
+      overflow: hidden;
+      padding: 100px 0;
+      text-align: center;
+    }
+    .partner-cta-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .partner-cta-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .partner-cta-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(8,22,45,0.93) 0%, rgba(10,30,55,0.88) 100%);
+    }
+    .partner-cta-inner {
+      position: relative;
+      z-index: 1;
+    }
+    .partner-cta-tag {
+      display: inline-block;
+      background: rgba(249,115,22,0.18);
+      color: #f97316;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 99px;
+      margin-bottom: 20px;
+    }
+    .partner-cta h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .partner-cta h2 span { color: #f97316; }
+    .partner-cta p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 540px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+    .partner-cta-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── Scroll Fade-in ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+  <div id="navbar-placeholder"></div>
+
+  <!-- ── Hero with Video Background ── -->
+  <section class="hero">
+    <div class="hero-video-bg">
+      <video autoplay muted loop playsinline preload="auto"
+        poster="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1400&q=80">
+        <source src="https://videos.pexels.com/video-files/2887464/2887464-hd_1920_1080_25fps.mp4" type="video/mp4">
+      </video>
+      <div class="hero-video-overlay"></div>
+    </div>
+    <div class="hero-bg-shapes">
+      <svg width="700" height="700" style="right:-150px;top:-150px;">
+        <circle cx="350" cy="350" r="350" fill="white" opacity="1"/>
+        <line x1="350" y1="0" x2="350" y2="700" stroke="white" stroke-width="5" opacity="1"/>
+        <line x1="0" y1="350" x2="700" y2="350" stroke="white" stroke-width="5" opacity="1"/>
+        <line x1="104" y1="104" x2="596" y2="596" stroke="white" stroke-width="5" opacity="1"/>
+        <line x1="596" y1="104" x2="104" y2="596" stroke="white" stroke-width="5" opacity="1"/>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span>&#9889;</span> #1 Solar Reseller in NL &amp; BE
+        </div>
+        <h1 class="hero-title">
+          The smartest choice in <span>solar energy</span>
+        </h1>
+        <p class="hero-subtitle">
+          Home batteries, solar panels and inverters from Marstek, Growatt, Zendure and HYXi. In stock, free delivery in the Netherlands and Belgium.
+        </p>
+        <div class="hero-cta">
+          <a href="collections.html" class="btn btn-primary btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Shop Products
+          </a>
+          <a href="promo.html" class="btn btn-outline-white btn-lg">
+            &#128293; Summer Sale — 25% Off
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-number">2,400+</div>
+            <div class="hero-stat-label">Happy customers</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-number">4.9&#9733;</div>
+            <div class="hero-stat-label">Average rating</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-number">5 years</div>
+            <div class="hero-stat-label">Manufacturer warranty</div>
+          </div>
+        </div>
+        <div class="hero-trustpilot">
+          <span class="hero-trustpilot-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="hero-trustpilot-score">4.9</span>
+          <span class="hero-trustpilot-label">rated on</span>
+          <span class="hero-trustpilot-logo">Trustpilot</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-wrap">
+          <img src="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?w=600&q=80" alt="Marstek B2500 home battery system" loading="eager">
+          <div class="hero-image-badge">
+            <div class="hero-image-badge-icon">&#9889;</div>
+            <div>
+              <div class="hero-image-badge-value">Free shipping</div>
+              <div class="hero-image-badge-text">Netherlands &amp; Belgium</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats Counter ── -->
+  <section class="stats-section" id="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-num" data-target="2400" data-suffix="+">2,400+</div>
+          <div class="stat-lbl">Happy Customers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="500" data-suffix="+">500+</div>
+          <div class="stat-lbl">Installations</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="30" data-suffix="%">30%</div>
+          <div class="stat-lbl">Average Bill Reduction</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="5" data-suffix=" yr">5 yr</div>
+          <div class="stat-lbl">Manufacturer Warranty</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Featured Products ── -->
+  <section class="section" id="featured">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Bestsellers</span>
+        <h2 class="section-title">Popular solar energy products</h2>
+        <p class="section-subtitle">Our best-selling home batteries, inverters and solar panels. In stock and fast delivery.</p>
+      </div>
+      <div class="products-grid">
+
+        <div class="product-card fade-in fade-in-delay-1">
+          <div class="card-image-wrap">
+            <img src="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?w=600&q=80" alt="Marstek B2500 2.56kWh wall-mounted home battery system with LiFePO4 cells" loading="lazy">
+            <span class="card-badge">Bestseller</span>
+          </div>
+          <div class="card-body">
+            <div class="card-brand">Marstek</div>
+            <h3 class="card-title">Marstek B2500 Home Battery 2.56kWh</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(127 reviews)</span></div>
+            <div class="card-price-row">
+              <span class="card-price">&euro;1,299</span>
+              <span class="card-price-old">&euro;1,499</span>
+            </div>
+            <div class="card-actions">
+              <a href="product.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm" onclick="Cart.add({id:'marstek-b2500',name:'Marstek B2500 Home Battery 2.56kWh',price:1299,qty:1,image:'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?w=600',brand:'Marstek'})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card fade-in fade-in-delay-2">
+          <div class="card-image-wrap">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Growatt SPF 3000TL 3kW hybrid solar inverter with built-in MPPT charge controller" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-brand">Growatt</div>
+            <h3 class="card-title">Growatt SPF 3000TL Hybrid Inverter 3kW</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(84 reviews)</span></div>
+            <div class="card-price-row">
+              <span class="card-price">&euro;899</span>
+            </div>
+            <div class="card-actions">
+              <a href="collections.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm" onclick="Cart.add({id:'growatt-spf3000tl',name:'Growatt SPF 3000TL Hybrid Inverter 3kW',price:899,qty:1,image:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600',brand:'Growatt'})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card fade-in fade-in-delay-2">
+          <div class="card-image-wrap">
+            <img src="https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?w=600&q=80" alt="Zendure SolarFlow 1kWh portable solar battery for home balcony and campervan use" loading="lazy">
+            <span class="card-badge card-badge-new">New</span>
+          </div>
+          <div class="card-body">
+            <div class="card-brand">Zendure</div>
+            <h3 class="card-title">Zendure SolarFlow Portable Battery 1kWh</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(62 reviews)</span></div>
+            <div class="card-price-row">
+              <span class="card-price">&euro;799</span>
+            </div>
+            <div class="card-actions">
+              <a href="collections.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm" onclick="Cart.add({id:'zendure-solarflow',name:'Zendure SolarFlow Portable Battery 1kWh',price:799,qty:1,image:'https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?w=600',brand:'Zendure'})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card fade-in fade-in-delay-3">
+          <div class="card-image-wrap">
+            <img src="/images/solarimo-solar-4824604.jpg" alt="HYXi 410W monocrystalline solar panel for residential and commercial rooftop installation" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-brand">HYXi</div>
+            <h3 class="card-title">HYXi Solar Panel 410W Monocrystalline</h3>
+            <div class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(213 reviews)</span></div>
+            <div class="card-price-row">
+              <span class="card-price">&euro;249</span>
+            </div>
+            <div class="card-actions">
+              <a href="collections.html" class="btn btn-outline btn-sm">View Details</a>
+              <button class="btn btn-primary btn-sm" onclick="Cart.add({id:'hyxi-410w',name:'HYXi Solar Panel 410W Monocrystalline',price:249,qty:1,image:'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=600',brand:'HYXi'})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="text-center mt-32">
+        <a href="collections.html" class="btn btn-secondary btn-lg">View all products &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Product Categories (Bluesun-style) ── -->
+  <section class="categories-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Our Solutions</span>
+        <h2 class="section-title">Complete solar energy range</h2>
+        <p class="section-subtitle">From plug-and-play batteries to full rooftop systems — we have everything you need to go solar.</p>
+      </div>
+      <div class="categories-grid">
+
+        <a href="collections.html" class="category-card fade-in fade-in-delay-1">
+          <img src="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?w=700&h=640&fit=crop&q=80"
+               alt="Home batteries" loading="lazy">
+          <div class="category-overlay">
+            <div class="category-tag">Energy Storage</div>
+            <div class="category-title">Home Batteries</div>
+            <div class="category-sub">Store your solar energy</div>
+            <span class="category-cta">Explore &rarr;</span>
+          </div>
+        </a>
+
+        <a href="collections.html" class="category-card fade-in fade-in-delay-2">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&h=640&fit=crop&q=80"
+               alt="Solar inverters" loading="lazy">
+          <div class="category-overlay">
+            <div class="category-tag">Power Conversion</div>
+            <div class="category-title">Solar Inverters</div>
+            <div class="category-sub">Hybrid &amp; grid-tie</div>
+            <span class="category-cta">Explore &rarr;</span>
+          </div>
+        </a>
+
+        <a href="collections.html" class="category-card fade-in fade-in-delay-2">
+          <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=700&h=640&fit=crop&q=80"
+               alt="Solar panels" loading="lazy">
+          <div class="category-overlay">
+            <div class="category-tag">Generation</div>
+            <div class="category-title">Solar Panels</div>
+            <div class="category-sub">Mono &amp; bifacial</div>
+            <span class="category-cta">Explore &rarr;</span>
+          </div>
+        </a>
+
+        <a href="collections.html" class="category-card fade-in fade-in-delay-3">
+          <img src="https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?w=700&h=640&fit=crop&q=80"
+               alt="Balcony power stations" loading="lazy">
+          <div class="category-overlay">
+            <div class="category-tag">Plug &amp; Play</div>
+            <div class="category-title">Balcony Power</div>
+            <div class="category-sub">For renters &amp; campervans</div>
+            <span class="category-cta">Explore &rarr;</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Why Multi-Solar ── -->
+  <section class="section why-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Why Multi-Solar</span>
+        <h2 class="section-title">What we do for you</h2>
+        <p class="section-subtitle">Fair prices, fast delivery and personal advice. That's what we've been delivering for years.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card fade-in fade-in-delay-1">
+          <div class="feature-icon">&#128666;</div>
+          <h3 class="feature-title">Fast delivery</h3>
+          <p class="feature-desc">Order before 5 PM, delivered tomorrow. Free shipping on orders over &euro;500 in the Netherlands and Belgium.</p>
+        </div>
+        <div class="feature-card fade-in fade-in-delay-2">
+          <div class="feature-icon">&#128295;</div>
+          <h3 class="feature-title">Expert advice</h3>
+          <p class="feature-desc">Our team is available every weekday. Advice on installation, compatibility and maintenance — in English, Dutch or French.</p>
+        </div>
+        <div class="feature-card fade-in fade-in-delay-3">
+          <div class="feature-icon">&#128176;</div>
+          <h3 class="feature-title">Best price</h3>
+          <p class="feature-desc">Authorized reseller with official manufacturer warranty on every product. Seen it cheaper elsewhere? We'll match it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Brands ── -->
+  <section class="section brands-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Our brands</span>
+        <h2 class="section-title">Authorized reseller</h2>
+        <p class="section-subtitle">We only carry EU-certified brands with full manufacturer warranty and CE marking.</p>
+      </div>
+    </div>
+    <div class="brands-marquee-outer">
+      <div class="brands-track" id="brands-track">
+        <!-- Marstek — dark navy blue -->
+        <a href="collections.html" class="brand-pill">
+          <svg width="130" height="32" viewBox="0 0 130 32" fill="none" aria-label="Marstek">
+            <rect x="1" y="8" width="20" height="14" rx="2" stroke="#1b3570" stroke-width="2"/>
+            <rect x="21" y="11" width="2" height="8" rx="1" fill="#1b3570"/>
+            <rect x="4" y="11" width="5" height="8" rx="1" fill="#1b3570"/>
+            <rect x="11" y="14" width="5" height="5" rx="1" fill="#1b3570"/>
+            <text x="28" y="22" font-family="Arial Black,Arial,sans-serif" font-size="13" font-weight="900" fill="#1b3570" letter-spacing="0.5">MARSTEK</text>
+          </svg>
+        </a>
+        <!-- Growatt — green -->
+        <a href="collections.html" class="brand-pill">
+          <svg width="125" height="32" viewBox="0 0 125 32" fill="none" aria-label="Growatt">
+            <path d="M4 6 L20 6 L11 16 L17 16 L8 28 L8 18 L3 18Z" fill="#00a84a"/>
+            <text x="26" y="22" font-family="Arial Black,Arial,sans-serif" font-size="13" font-weight="900" fill="#00a84a" letter-spacing="0.5">GROWATT</text>
+          </svg>
+        </a>
+        <!-- Zendure — black -->
+        <a href="collections.html" class="brand-pill">
+          <svg width="125" height="32" viewBox="0 0 125 32" fill="none" aria-label="Zendure">
+            <rect x="1" y="6" width="20" height="20" rx="3" fill="#1a1a1a"/>
+            <path d="M5 10 L17 10 L5 22 L17 22" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="27" y="22" font-family="Arial Black,Arial,sans-serif" font-size="13" font-weight="900" fill="#1a1a1a" letter-spacing="0.5">ZENDURE</text>
+          </svg>
+        </a>
+        <!-- HYXi — blue -->
+        <a href="collections.html" class="brand-pill">
+          <svg width="80" height="32" viewBox="0 0 80 32" fill="none" aria-label="HYXi">
+            <rect x="1" y="7" width="9" height="9" rx="1" fill="#005bbb"/>
+            <rect x="12" y="7" width="9" height="9" rx="1" fill="#005bbb"/>
+            <rect x="1" y="18" width="9" height="9" rx="1" fill="#005bbb"/>
+            <rect x="12" y="18" width="9" height="9" rx="1" fill="#005bbb"/>
+            <text x="28" y="22" font-family="Arial Black,Arial,sans-serif" font-size="14" font-weight="900" fill="#005bbb" letter-spacing="0.5">HYXi</text>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Testimonials ── -->
+  <section class="section testimonials-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Customer reviews</span>
+        <h2 class="section-title">What our customers say</h2>
+        <p class="section-subtitle">More than 2,400 happy customers in the Netherlands and Belgium. Read what they say about us.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-in fade-in-delay-1">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-text">&ldquo;Ordered on Monday, delivered on Tuesday! The Marstek B2500 works perfectly with my Growatt inverter. Multi-Solar helped me tremendously with the configuration.&rdquo;</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"><img src="https://i.pravatar.cc/60?img=1" alt="Jan de Vries" loading="lazy"></div>
+            <div>
+              <div class="testimonial-name">Jan de Vries</div>
+              <div class="testimonial-location">Utrecht &middot; Verified purchase</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in fade-in-delay-2">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-text">&ldquo;Great service! The Zendure SolarFlow for our camper is a game-changer. The team answered all my questions quickly and patiently.&rdquo;</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"><img src="https://i.pravatar.cc/60?img=2" alt="Sophie Martens" loading="lazy"></div>
+            <div>
+              <div class="testimonial-name">Sophie Martens</div>
+              <div class="testimonial-location">Ghent &middot; Verified purchase</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in fade-in-delay-3">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-text">&ldquo;Ordered four HYXi 410W panels and a Growatt inverter. Everything arrived in perfect condition. Excellent value for money.&rdquo;</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"><img src="https://i.pravatar.cc/60?img=3" alt="Peter Bakker" loading="lazy"></div>
+            <div>
+              <div class="testimonial-name">Peter Bakker</div>
+              <div class="testimonial-location">Rotterdam &middot; Verified purchase</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Newsletter ── -->
+  <section class="newsletter-section">
+    <div class="container">
+      <h2 class="newsletter-title">Stay up to date on solar deals</h2>
+      <p class="newsletter-sub">Exclusive offers, new products and solar energy tips delivered straight to your inbox.</p>
+      <form class="newsletter-form" id="newsletter-form">
+        <input type="email" class="newsletter-input" placeholder="your@email.com" required>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── "Become Our Customer" CTA ── -->
+  <section class="partner-cta">
+    <div class="partner-cta-bg">
+      <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1600&q=80"
+           alt="Solar farm at sunset" loading="lazy">
+      <div class="partner-cta-overlay"></div>
+    </div>
+    <div class="container partner-cta-inner">
+      <div class="partner-cta-tag">Join us</div>
+      <h2>Become our <span>customer</span> or partner</h2>
+      <p>Join over 2,400 homeowners and businesses across the Netherlands and Belgium who are saving on energy costs with Multi-Solar products.</p>
+      <div class="partner-cta-btns">
+        <a href="collections.html" class="btn btn-primary btn-lg">Shop Now</a>
+        <a href="contact.html" class="btn btn-outline-white btn-lg">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <!-- WhatsApp floating button -->
+  <a href="https://wa.me/31201234567" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+     style="position:fixed;bottom:28px;right:88px;z-index:999;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(37,211,102,0.45);transition:transform 0.2s ease,box-shadow 0.2s ease;text-decoration:none;"
+     onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 28px rgba(37,211,102,0.55)'"
+     onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 18px rgba(37,211,102,0.45)'">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <script src="js/cart.js"></script>
+  <script src="js/components.js"></script>
+  <script type="module" src="js/animations.js"></script>
+  <script>
+    /* Newsletter */
+    document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var input = this.querySelector('input');
+      var btn = this.querySelector('button');
+      btn.textContent = 'Subscribed ✓';
+      btn.style.background = '#059669';
+      btn.disabled = true;
+      input.value = '';
+      input.placeholder = 'Thank you for subscribing!';
+      input.disabled = true;
+    });
+
+    /* Scroll fade-in */
+    var fadeObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(function(el) {
+      fadeObserver.observe(el);
+    });
+
+    /* Animated stats counter */
+    function animateCount(el, target, suffix, duration) {
+      var start = 0;
+      var step = target / (duration / 16);
+      el.textContent = '0' + suffix;
+      var timer = setInterval(function() {
+        start = Math.min(start + step, target);
+        el.textContent = Math.floor(start).toLocaleString() + suffix;
+        if (start >= target) clearInterval(timer);
+      }, 16);
+    }
+
+    var statsAnimated = false;
+    var statsObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting && !statsAnimated) {
+          statsAnimated = true;
+          document.querySelectorAll('.stat-num[data-target]').forEach(function(el) {
+            var target = parseInt(el.dataset.target, 10);
+            var suffix = el.dataset.suffix || '';
+            animateCount(el, target, suffix, 1600);
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+    var statsSection = document.getElementById('stats-section');
+    if (statsSection) statsObserver.observe(statsSection);
+  </script>
+  <script src="js/chatbot-config.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

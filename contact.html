@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Multi-Solar</title>
+  <meta name="description" content="Get in touch with Multi-Solar. Questions about solar panels, home batteries or inverters? Our team is ready to help you Monday to Saturday.">
+  <meta property="og:title" content="Contact Multi-Solar — Solar Energy Specialists">
+  <meta property="og:description" content="Reach our expert team for advice on Marstek, Growatt, Zendure and HYXi solar products. Free shipping NL &amp; BE.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .contact-hero {
+      background: linear-gradient(135deg, #0a1628 0%, #111f3a 100%);
+      padding: 64px 0 48px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .contact-hero-tag {
+      display: inline-block;
+      background: rgba(249,115,22,0.15);
+      color: #f97316;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 16px;
+    }
+    .contact-hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: #fff;
+      margin: 0 0 12px;
+    }
+    .contact-hero p {
+      color: #94a3b8;
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .contact-section {
+      padding: 64px 0 80px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    /* Form */
+    .contact-form-card {
+      background: #0f1e32;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      padding: 36px;
+    }
+    .contact-form-card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 0 24px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 480px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 7px;
+      letter-spacing: 0.02em;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: #0a1628;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: #e2e8f0;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #475569;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #f97316;
+    }
+    .form-group select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+    .form-group select option {
+      background: #0a1628;
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .form-submit {
+      width: 100%;
+      padding: 13px;
+      background: #f97316;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      font-family: inherit;
+    }
+    .form-submit:hover { background: #ea6a00; }
+    .form-submit:active { transform: scale(0.98); }
+    .form-submit:disabled { opacity: 0.6; cursor: default; }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 32px 0 8px;
+    }
+    .form-success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(34,197,94,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .form-success h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 0 8px;
+    }
+    .form-success p {
+      color: #64748b;
+      font-size: 14px;
+      margin: 0;
+    }
+    /* Info cards */
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .info-card {
+      background: #0f1e32;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+    .info-card:hover { border-color: rgba(249,115,22,0.3); }
+    .info-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(249,115,22,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+    .info-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .info-value {
+      font-size: 14px;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+    .info-value a {
+      color: #f97316;
+      text-decoration: none;
+    }
+    .info-value a:hover { text-decoration: underline; }
+    .contact-map {
+      border-radius: 16px;
+      overflow: hidden;
+      height: 200px;
+      background: #0a1628;
+      border: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #475569;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="navbar-placeholder"></div>
+
+  <!-- Hero -->
+  <div class="contact-hero">
+    <div class="container">
+      <div class="contact-hero-tag">Get in touch</div>
+      <h1>Contact Us</h1>
+      <p>Our solar energy experts are available Monday to Saturday. Ask us anything about products, installation or compatibility.</p>
+    </div>
+  </div>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Form -->
+        <div class="contact-form-card">
+          <h2>Send us a message</h2>
+          <form id="contact-form" autocomplete="off">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-name">Full name</label>
+                <input type="text" id="contact-name" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email address</label>
+                <input type="email" id="contact-email" placeholder="your@email.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contact-subject">Subject</label>
+              <select id="contact-subject">
+                <option value="">Select a topic…</option>
+                <option value="product">Product question</option>
+                <option value="order">Order &amp; shipping</option>
+                <option value="installation">Installation advice</option>
+                <option value="warranty">Warranty &amp; returns</option>
+                <option value="compatibility">Compatibility check</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" placeholder="Describe your question or request…" required></textarea>
+            </div>
+            <button type="submit" class="form-submit" id="contact-submit">Send message</button>
+          </form>
+
+          <!-- Success state -->
+          <div class="form-success" id="contact-success">
+            <div class="form-success-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <h3>Message sent!</h3>
+            <p>Thanks for reaching out. We'll get back to you within 1 business day.</p>
+          </div>
+        </div>
+
+        <!-- Info cards -->
+        <div class="contact-info">
+          <div class="info-card">
+            <div class="info-icon">&#9993;</div>
+            <div>
+              <div class="info-label">Email</div>
+              <div class="info-value"><a href="mailto:info@multi-solar.nl">info@multi-solar.nl</a></div>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">&#128222;</div>
+            <div>
+              <div class="info-label">Phone</div>
+              <div class="info-value"><a href="tel:+31201234567">+31 20 123 4567</a></div>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">&#128336;</div>
+            <div>
+              <div class="info-label">Business hours</div>
+              <div class="info-value">
+                Mon–Fri: 09:00 – 18:00<br>
+                Sat: 10:00 – 16:00<br>
+                Sun: Closed
+              </div>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">&#8962;</div>
+            <div>
+              <div class="info-label">Address</div>
+              <div class="info-value">
+                Herengracht 182<br>
+                1016 BS Amsterdam<br>
+                Netherlands
+              </div>
+            </div>
+          </div>
+          <div class="contact-map">
+            <span>&#128205; Amsterdam, Netherlands</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/cart.js"></script>
+  <script src="js/components.js"></script>
+  <script type="module" src="js/animations.js"></script>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var btn = document.getElementById('contact-submit');
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      setTimeout(function() {
+        document.getElementById('contact-form').style.display = 'none';
+        document.getElementById('contact-success').style.display = 'block';
+      }, 800);
+    });
+  </script>
+  <script src="js/chatbot-config.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>
